@@ -33,7 +33,7 @@
    "pt": {
     "chemin": "/pt/",
     "titre": "Importação e exportação Europa, China – Angola | CHANCELENO",
-    "description": "Importação e exportação entre a Europa, a Ásia e Angola, a RDC e o Congo: fornecedores verificados, um contrato, uma fatura. Peça uma cotação.",
+    "description": "Importação e exportação entre a Europa, a Ásia e Angola, a RDC e o Congo: fornecedores verificados, um contrato, uma factura. Peça uma cotação.",
     "og_titre": "CHANCELENO — Comprar do outro lado do mundo, sem pagar às cegas"
    }
   },
@@ -67,8 +67,8 @@
    },
    "pt": {
     "chemin": "/pt/setores/",
-    "titre": "Setores: oito setores, um só método | CHANCELENO",
-    "description": "Compras industriais para Angola, a RDC e o Congo em oito setores: pesados, minas, petróleo, saúde, energia… Descreva-nos a sua necessidade."
+    "titre": "Sectores: oito sectores, um só método | CHANCELENO",
+    "description": "Compras industriais para Angola, a RDC e o Congo em oito sectores: pesados, minas, petróleo, saúde, energia… Descreva-nos a sua necessidade."
    }
   },
   "methode": {
@@ -218,7 +218,7 @@
    "pt": {
     "chemin": "/pt/aviso-legal/",
     "titre": "Aviso legal | CHANCELENO",
-    "description": "Aviso legal de chanceleno.com: sociedades editoras em Luanda e em Lyon, diretor da publicação e alojamento do site. Uma dúvida? Contacte-nos."
+    "description": "Aviso legal de chanceleno.com: sociedades editoras em Luanda e em Lyon, director da publicação e alojamento do site. Uma dúvida? Contacte-nos."
    }
   },
   "confidentialite": {
