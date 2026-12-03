@@ -1,5 +1,8 @@
 ## Français
 
+Signature : « Acheter à l'autre bout du monde, sans payer à l'aveugle. »
+En une phrase : CHANCELENO organise vos achats en Europe et en Asie et vérifie le fournisseur avant que vous payiez.
+
 CHANCELENO achète pour ses clients auprès de fournisseurs vérifiés en Europe et en Asie (Chine, Inde, Thaïlande…), et les livre en Angola, en RDC et au Congo. Un seul interlocuteur, un seul contrat, une seule facture. CHANCELENO est aussi un pont commercial dans l'autre sens : elle aide les entreprises africaines à vendre sur les marchés internationaux. Ses services sont réservés aux professionnels.
 
 Fondateur : Chano Chanceleno, vingt ans dans les achats et la logistique entre l'Angola et la France. Langues de travail : français, portugais, anglais, espagnol et lingala.
