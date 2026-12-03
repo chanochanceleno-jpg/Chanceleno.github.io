@@ -1,5 +1,8 @@
 ## English
 
+Tagline: "Buying from across the world, without paying blind."
+In one sentence: CHANCELENO handles your purchasing in Europe and Asia and verifies the supplier before you pay.
+
 CHANCELENO buys for its customers from verified suppliers in Europe and Asia (China, India, Thailand…), and delivers to them in Angola, the DRC and Congo. One point of contact, one contract, one invoice. CHANCELENO is also a trade bridge in the other direction: it helps African companies sell on international markets. Its services are reserved for professionals.
 
 Founder: Chano Chanceleno, twenty years in purchasing and logistics between Angola and France. Working languages: French, Portuguese, English, Spanish and Lingala.
