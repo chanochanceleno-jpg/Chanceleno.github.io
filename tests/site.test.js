@@ -115,7 +115,7 @@ async function main() {
   en: { btn: "Need help?", wa: "Hello CHANCELENO", num: "33641808499", thanks: "https://chanceleno.com/en/thank-you/", ack: "Hello,",
     menu: ["Solutions", "Industries", "Suppliers", "Partners", "About", "Contact"], cta: "Request a quote" },
   pt: { btn: "Precisa de ajuda?", wa: "Olá CHANCELENO", num: "244928424849", thanks: "https://chanceleno.com/pt/obrigado/", ack: "Olá,",
-    menu: ["Soluções", "Setores", "Fornecedores", "Parceiros", "Sobre nós", "Contacto"], cta: "Pedir cotação" } };
+    menu: ["Soluções", "Sectores", "Fornecedores", "Parceiros", "Sobre nós", "Contacto"], cta: "Pedir cotação" } };
   for (const w of WIDTHS) for (const lang of LANGS) {
     const L = w + "px " + lang, t = T[lang];
     const p = await page(b, w);
