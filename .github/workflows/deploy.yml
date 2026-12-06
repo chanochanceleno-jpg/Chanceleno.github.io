@@ -61,3 +61,20 @@ jobs:
       - name: Publier sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Prévient Bing (et Copilot) via IndexNow que le site a changé. Un échec ne bloque jamais la publication.
+  indexnow:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le script
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Envoyer les adresses du sitemap à IndexNow
+        run: python tools/indexnow.py
