@@ -793,7 +793,8 @@ def head(site, lang, pid, title, desc, *, og_title=None, og_type="website", robo
     return "\n".join(x for x in h if x) + "\n"
 
 
-FONDATEUR = {"nom": "Chano Chanceleno", "autre_nom": "Chano Ndandu Chanceleno", "fonction": "Fondateur et CEO"}
+FONDATEUR = {"nom": "Chano Chanceleno", "autre_nom": "Chano Ndandu Chanceleno", "fonction": "Fondateur et Président"}
+SLOGAN = "Acheter à l'autre bout du monde, sans payer à l'aveugle."
 
 
 def founder(site, lang):
@@ -874,6 +875,7 @@ def organization(site, lang):
     org = {
         "@context": "https://schema.org", "@type": "Organization", "@id": D + "/#organisation",
         "name": "CHANCELENO", "url": D + "/", "logo": D + "/images/logo.png", "description": desc,
+        "slogan": site.tr(SLOGAN, lang, "données structurées"),
         "founder": founder(site, lang),
         "contactPoint": [
             {"@type": "ContactPoint", "telephone": wa_eu, "contactType": "sales",
