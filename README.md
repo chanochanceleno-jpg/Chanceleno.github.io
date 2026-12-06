@@ -32,7 +32,7 @@ un numéro WhatsApp ou un prix dans `config/site.yml` le met à jour sur toutes 
 | `content/secteurs/` | Textes rédigés des pages secteurs, un fichier par langue (voir « Texte rédigé d'une page secteur ») |
 | `content/thanks/` | Pages de remerciement après l'envoi d'un formulaire |
 | `content/llms/` | Résumé du site pour les assistants IA (`llms.txt`), en FR, EN et PT |
-| `static/` | Images, polices, styles, scripts, `robots.txt`, `.well-known/security.txt`, fichier Google |
+| `static/` | Images, polices, styles, scripts, `robots.txt`, `.well-known/security.txt`, fichier Google, clé IndexNow (`<clé>.txt`, lue par `tools/indexnow.py`) |
 | `tools/build.py` | Le générateur (ne pas modifier sauf évolution du site) |
 | `tools/config.py` | La vérification de `config/site.yml` (messages d'erreur en français) |
 | `tools/check.py` | Les contrôles automatiques (liens, sécurité, référencement) |
