@@ -338,7 +338,7 @@
 "Conditions générales de vente – Pack Audit & Inspection Fournisseur": {"en": "General terms and conditions of sale – Supplier Audit & Inspection Pack", "pt": "Condições gerais de venda – Pack Auditoria e Inspecção de Fornecedor"},
 "Les présentes conditions s'appliquent aux commandes du Pack Audit & Inspection Fournisseur : audit documentaire d'un fournisseur et, sur devis, inspection physique sur site.": {"en": "These terms apply to orders for the Supplier Audit & Inspection Pack: documentary audit of a supplier and, on quotation, physical on-site inspection.", "pt": "As presentes condições aplicam-se às encomendas do Pack Auditoria e Inspecção de Fornecedor: auditoria documental de um fornecedor e, mediante orçamento, inspecção física no local."},
 "Vendeur.": {"en": "Seller.", "pt": "Vendedor."},
-"{{france_identite}} – TVA intracommunautaire : {{france_tva}}.": {"en": "{{france_identite}} – EU VAT number: {{france_tva}}.", "pt": "{{france_identite}} – IVA intracomunitário: {{france_tva}}."},
+"{{france_identite}}{{france_tva_mention}}.": {"en": "{{france_identite}}{{france_tva_mention}}.", "pt": "{{france_identite}}{{france_tva_mention}}."},
 "Clientèle.": {"en": "Customers.", "pt": "Clientes."},
 "Le Pack Audit & Inspection Fournisseur est réservé exclusivement aux professionnels.": {"en": "The Supplier Audit & Inspection Pack is reserved exclusively for professionals.", "pt": "O Pack Auditoria e Inspecção de Fornecedor destina-se exclusivamente a profissionais."},
 "Prix.": {"en": "Prices.", "pt": "Preços."},
