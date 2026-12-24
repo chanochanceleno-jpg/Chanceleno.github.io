@@ -9,7 +9,7 @@ Fondateur : Chano Chanceleno, vingt ans dans les achats et la logistique entre l
 
 ### Les deux sociétés
 
-- **{{france_nom}}** ({{france_ville}}, France), base européenne : établit les contrats et les factures pour l'Europe et l'international. {{forme}} au capital de {{capital}}, RCS {{rcs}}, SIREN {{siren}}, TVA intracommunautaire {{tva}}, siège : {{adresse_fr}}. Immatriculée le {{date_fr}}.
+- **{{france_nom}}** ({{france_ville}}, France), base européenne : établit les contrats et les factures pour l'Europe et l'international. {{forme}} au capital de {{capital}}, RCS {{rcs}}, SIREN {{siren}}{{tva_mention}}, siège : {{adresse_fr}}. Immatriculée le {{date_fr}}.
 - **{{angola_nom}}** ({{angola_ville}}, Angola), base africaine : établit les contrats et les factures pour l'Afrique. NIF {{nif}}, {{adresse_ao}}. Créée le {{date_ao}}.
 
 ### Les 8 secteurs

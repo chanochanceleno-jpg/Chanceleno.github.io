@@ -9,7 +9,7 @@ Founder: Chano Chanceleno, twenty years in purchasing and logistics between Ango
 
 ### The two companies
 
-- **{{france_nom}}** ({{france_ville}}, France), European base: issues contracts and invoices for Europe and international operations. {{forme}} with share capital of {{capital}}, RCS {{rcs}}, SIREN {{siren}}, EU VAT number {{tva}}, registered office: {{adresse_fr}}. Registered on {{date_fr}}.
+- **{{france_nom}}** ({{france_ville}}, France), European base: issues contracts and invoices for Europe and international operations. {{forme}} with share capital of {{capital}}, RCS {{rcs}}, SIREN {{siren}}{{tva_mention}}, registered office: {{adresse_fr}}. Registered on {{date_fr}}.
 - **{{angola_nom}}** ({{angola_ville}}, Angola), African base: issues contracts and invoices for Africa. NIF {{nif}}, {{adresse_ao}}. Founded on {{date_ao}}.
 
 ### The 8 industries

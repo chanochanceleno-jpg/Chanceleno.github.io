@@ -285,8 +285,6 @@ class Site:
              "france_ville": f["ville"], "angola_ville": c["angola"]["ville"], "cgv": "oui" if self.cgv else ""}
         # WhatsApp selon la langue (Afrique en portugais, Europe sinon) : lien de la bulle d'aide sans JavaScript
         v["wa_langue_num"] = v["wa_afrique_num"] if lang == "pt" else v["wa_europe_num"]
-        # numéro de TVA intracommunautaire de la société française (CGV du Pack Audit, page Informations contractuelles)
-        v["france_tva"] = f["tva"]
         # adresses de la page Devis (FR, EN, PT), pour compter les clics « Demander un devis » (assets/stats.js)
         v["chemins_devis"] = ",".join(self.site["pages"]["devis"][l]["chemin"] for l in LANGS)
         v.update(c["reseaux"])
@@ -301,6 +299,8 @@ class Site:
             # responsable du traitement (confidentialité) : identité complète et email de la société française
             v["france_identite"] = f["denomination"] + " – " + v["france_statut"]
             v["france_email"] = mask(f["email"] or c["email"])
+            # numéro de TVA intracommunautaire de la société française (CGV du Pack Audit) : rien si le champ est vide
+            v["france_tva_mention"] = " – " + B["tva"].format(**f) if f["tva"] else ""
             v["accueil_description"] = c["accueil_description"][lang]
         return v
 
@@ -1161,7 +1161,8 @@ def build_llms(site):
         t = rd(CONTENT, "llms", (lang or "entete") + ".md")
         v = site.tokens(lang)
         if lang:
-            v.update({"forme": f["forme"], "capital": f["capital"], "rcs": f["rcs"], "siren": f["siren"], "tva": f["tva"],
+            v.update({"forme": f["forme"], "capital": f["capital"], "rcs": f["rcs"], "siren": f["siren"],
+                      "tva_mention": ", " + site.blocs[lang]["tva"].format(**f) if f["tva"] else "",
                       "adresse_fr": f["adresse"], "nif": a["nif"], "adresse_ao": a["localisation"],
                       "date_fr": date_longue(f["date_immatriculation"], lang), "date_ao": date_longue(a["date_creation"], lang),
                       "secteurs": "\n".join("- [%s](%s%s)" % (site.tr(s["titre"], lang, "llms.txt"), D, site.url("secteur-%d" % i, lang))
@@ -1171,7 +1172,7 @@ def build_llms(site):
             k = m.group(1)
             if k.startswith("lien:"):
                 return D + site.url(k[5:], lang)
-            if k not in v or v[k] == "":
+            if k not in v or (v[k] == "" and k != "tva_mention"):
                 raise SystemExit("llms.txt : marqueur inconnu ou vide {{%s}} (content/llms/%s.md)" % (k, lang or "entete"))
             return str(v[k])
         parts.append(re.sub(r"\{\{([a-z_]+(?::[a-z-]+)?)\}\}", one, t).strip())

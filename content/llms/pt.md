@@ -9,7 +9,7 @@ Fundador: Chano Chanceleno, vinte anos em compras e logística entre Angola e Fr
 
 ### As duas sociedades
 
-- **{{france_nom}}** ({{france_ville}}, França), base europeia: emite os contratos e as facturas para a Europa e as operações internacionais. {{forme}} com capital social de {{capital}}, RCS {{rcs}}, SIREN {{siren}}, IVA intracomunitário {{tva}}, sede: {{adresse_fr}}. Registada em {{date_fr}}.
+- **{{france_nom}}** ({{france_ville}}, França), base europeia: emite os contratos e as facturas para a Europa e as operações internacionais. {{forme}} com capital social de {{capital}}, RCS {{rcs}}, SIREN {{siren}}{{tva_mention}}, sede: {{adresse_fr}}. Registada em {{date_fr}}.
 - **{{angola_nom}}** ({{angola_ville}}, Angola), base africana: emite os contratos e as facturas para África. NIF {{nif}}, {{adresse_ao}}. Constituída em {{date_ao}}.
 
 ### Os 8 sectores

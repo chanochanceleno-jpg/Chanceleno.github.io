@@ -56,7 +56,9 @@ const FR_ID = {
 const AO_ID = "CHANCELENO – COMÉRCIO GERAL, (SU), LDA – Kilamba, Luanda, Angola – NIF 5003018334.";
 const NO_PENDING = /immatricul|being registered|processo de registo/;
 // Numéro de TVA intracommunautaire (config/site.yml), libellé de chaque langue
-const VAT = { fr: "TVA intracommunautaire : FR70133060319", en: "EU VAT number: FR70133060319", pt: "IVA intracomunitário: FR70133060319" };
+const TVA = (fs.readFileSync(path.join(__dirname, "..", "config", "site.yml"), "utf8").match(/^    tva: "([^"]*)"/m) || [])[1] || "";   // vide = numéro non affiché
+const VAT = TVA ? { fr: "TVA intracommunautaire : " + TVA, en: "EU VAT number: " + TVA, pt: "IVA intracomunitário: " + TVA } : { fr: "", en: "", pt: "" };
+const VAT_SUITE = lang => VAT[lang] ? " – " + VAT[lang] : "";
 
 // Réseaux sociaux officiels : ordre, libellés, attributs, taille des zones cliquables (44 × 44 px)
 const SOCIAL = [["https://www.linkedin.com/company/chanceleno/", "LinkedIn"], ["https://www.instagram.com/chanceleno_international/", "Instagram"],
@@ -194,11 +196,11 @@ async function reel(b) {
       const ent = await text(p, ".entities");
       ok(ent.includes({ fr: "SAS à associé unique au capital de 1 000 € RCS Lyon 133 060 319 Siège : 12 rue de la Part-Dieu, 69003 Lyon",
         en: "SAS à associé unique with share capital of 1 000 € RCS Lyon 133 060 319 Registered office: 12 rue de la Part-Dieu, 69003 Lyon",
-        pt: "SAS à associé unique com capital social de 1 000 € RCS Lyon 133 060 319 Sede: 12 rue de la Part-Dieu, 69003 Lyon" }[lang].replace(/(RCS Lyon 133 060 319) /, "$1 " + VAT[lang] + " ")) && !NO_PENDING.test(ent), L + " : pied de page, identité de la société française avec TVA");
+        pt: "SAS à associé unique com capital social de 1 000 € RCS Lyon 133 060 319 Sede: 12 rue de la Part-Dieu, 69003 Lyon" }[lang].replace(/(RCS Lyon 133 060 319) /, "$1 " + (VAT[lang] ? VAT[lang] + " " : ""))) && !NO_PENDING.test(ent), L + " : pied de page, identité de la société française avec TVA");
       const ld = lang === "fr" ? await jsonld(p) : null;
       if (ld) {
         const sfr = ld.subOrganization[1];
-        ok(sfr.taxID === "133060319" && sfr.vatID === "FR70133060319" && sfr.foundingDate === "2026-11-20" && sfr.address.streetAddress === "12 rue de la Part-Dieu" && !sfr.description, "JSON-LD : identifiants de la société française, avec TVA");
+        ok(sfr.taxID === "133060319" && (sfr.vatID || "") === TVA && sfr.foundingDate === "2026-11-20" && sfr.address.streetAddress === "12 rue de la Part-Dieu" && !sfr.description, "JSON-LD : identifiants de la société française, avec TVA");
         ok(JSON.stringify(ld.sameAs) === JSON.stringify(SOCIAL.slice(0, 4).map(x => x[0])), "JSON-LD : sameAs = 4 comptes de l'entreprise");
         ok(ld.founder.name === "Chano Chanceleno" && JSON.stringify(ld.founder.sameAs) === '["https://www.linkedin.com/in/chanceleno","https://www.tiktok.com/@chano.chanceleno"]', "JSON-LD : fondateur « Chano Chanceleno », profil LinkedIn et TikTok");
         ok(JSON.stringify(ld.knowsLanguage) === '["fr","pt","en","es","ln"]' && !("email" in ld), "JSON-LD : knowsLanguage avec ln, sans email");
@@ -206,7 +208,7 @@ async function reel(b) {
       // mentions légales : éditeur, directeur de la publication, structure angolaise, hébergeur, pas de TVA
       await p.goto(BASE + U("mentions", lang));
       const m = await text(p, ".legal .band");
-      ok(m.includes({ fr: "Éditeur du site ", en: "Site publisher ", pt: "Editor do site " }[lang] + FR_ID[lang] + " – " + VAT[lang] +
+      ok(m.includes({ fr: "Éditeur du site ", en: "Site publisher ", pt: "Editor do site " }[lang] + FR_ID[lang] + VAT_SUITE(lang) +
         { fr: " – Email : ceo@chanceleno.com – Tél. : +33 6 41 80 84 99.", en: " – Email: ceo@chanceleno.com – Tel.: +33 6 41 80 84 99.", pt: " – Email: ceo@chanceleno.com – Tel.: +33 6 41 80 84 99." }[lang]), L + " : mentions légales, éditeur français");
       ok(m.includes({ fr: "Directeur de la publication : Chano Chanceleno, Président.", en: "Publication director: Chano Chanceleno, President.", pt: "Diretor da publicação: Chano Chanceleno, Presidente." }[lang]), L + " : mentions légales, directeur de la publication");
       ok(m.includes({ fr: "Structure angolaise ", en: "Angolan company ", pt: "Estrutura angolana " }[lang] + AO_ID), L + " : mentions légales, structure angolaise");
@@ -235,16 +237,16 @@ async function reel(b) {
         const cg = await text(p, ".legal .band");
         const CGV = {
           fr: ["Le périmètre, les responsabilités, les conditions de paiement et de contrôle de chaque opération sont définis dans le contrat propre à cette opération.",
-            "Conditions générales de vente – Pack Audit & Inspection Fournisseur", "Vendeur. " + FR_ID.fr + " – TVA intracommunautaire : FR70133060319.",
+            "Conditions générales de vente – Pack Audit & Inspection Fournisseur", "Vendeur. " + FR_ID.fr + VAT_SUITE("fr") + ".",
             "réservé exclusivement aux professionnels", "en euros hors taxes ; la TVA est due en sus selon la réglementation applicable. Audit documentaire : 250 € HT.",
             "payable à la commande, par virement bancaire", "remis sous 48 heures ouvrées. Ce délai court à compter de la réception du paiement et des informations nécessaires",
             "fourni à titre informatif. La décision d'achat reste celle du client.", "limitée au montant payé pour cet audit",
             "Banque centrale européenne à son opération de refinancement la plus récente, majoré de 10 points", "indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce)",
             "soumises au droit français. Tout litige relève de la compétence des tribunaux de Lyon."],
-          en: ["are set out in the contract specific to that operation.", "General terms and conditions of sale – Supplier Audit & Inspection Pack", "Seller. " + FR_ID.en + " – EU VAT number: FR70133060319.",
+          en: ["are set out in the contract specific to that operation.", "General terms and conditions of sale – Supplier Audit & Inspection Pack", "Seller. " + FR_ID.en + VAT_SUITE("en") + ".",
             "reserved exclusively for professionals", "Documentary audit: €250 excl. VAT.", "payable on order, by bank transfer", "within 48 business hours", "remains the customer's",
             "limited to the amount paid for that audit", "plus 10 percentage points", "fixed indemnity of €40 for collection costs (Articles L441-10 and D441-5", "French law", "courts of Lyon"],
-          pt: ["definidos no contrato próprio dessa operação.", "Condições gerais de venda – Pack Auditoria e Inspeção de Fornecedor", "Vendedor. " + FR_ID.pt + " – IVA intracomunitário: FR70133060319.",
+          pt: ["definidos no contrato próprio dessa operação.", "Condições gerais de venda – Pack Auditoria e Inspeção de Fornecedor", "Vendedor. " + FR_ID.pt + VAT_SUITE("pt") + ".",
             "exclusivamente a profissionais", "Auditoria documental: 250 € sem IVA.", "por transferência bancária", "em 48 horas úteis", "continua a ser do cliente",
             "limitada ao montante pago por essa auditoria", "acrescida de 10 pontos percentuais", "indemnização fixa de 40 € por custos de cobrança (artigos L441-10 e D441-5", "direito francês", "tribunais de Lyon"] }[lang];
         const miss = CGV.filter(x => !cg.includes(x));
@@ -320,7 +322,7 @@ async function reel(b) {
   const SITE_DIR = path.join(__dirname, "..", "_site");
   const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
   ok(llms.startsWith("# CHANCELENO\n\n> ") && ["## Français", "## English", "## Português"].every(h => llms.includes("\n" + h + "\n")), "llms.txt : titre, résumé et trois langues");
-  ok(["RCS Lyon 133 060 319", "FR70133060319", "NIF 5003018334", "CHANCELENO – COMÉRCIO GERAL, (SU), LDA", "20 novembre 2026", "17 avril 2026", "20 November 2026", "17 de abril de 2026"].every(x => llms.includes(x)), "llms.txt : sociétés, identifiants et dates");
+  ok(["RCS Lyon 133 060 319", TVA, "NIF 5003018334", "CHANCELENO – COMÉRCIO GERAL, (SU), LDA", "20 novembre 2026", "17 avril 2026", "20 November 2026", "17 de abril de 2026"].every(x => llms.includes(x)), "llms.txt : sociétés, identifiants et dates");
   ok((llms.match(/^- \[[^\]]+\]\(https:\/\/chanceleno\.com\/(en\/industries|pt\/setores|secteurs)\/[a-z-]+\/\)$/gm) || []).length === 24, "llms.txt : 8 secteurs par langue, avec leur lien");
   ok(!/\{\{|<[a-z]|@chanceleno|compte bancaire|bank account|conta bancária/i.test(llms) && llms.includes("contact(at)chanceleno.com"), "llms.txt : ni marqueur, ni HTML, ni email en clair, ni compte bancaire des sociétés");
   for (const u of [...llms.matchAll(/\]\((https:\/\/chanceleno\.com[^)]*)\)/g)].map(m => m[1].replace("https://chanceleno.com", ""))) {
@@ -333,7 +335,7 @@ async function reel(b) {
     const org = lds.find(x => x["@id"] === "https://chanceleno.com/#organisation") || {};
     const [ao, fr] = org.subOrganization || [{}, {}];
     ok(ao["@id"] === "https://chanceleno.com/#chanceleno-comercio-geral" && ao.foundingDate === "2026-04-17" && ao.identifier[0].value === "5003018334" && ao.parentOrganization["@id"] === org["@id"]
-      && fr["@id"] === "https://chanceleno.com/#chanceleno-international" && fr.foundingDate === "2026-11-20" && fr.vatID === "FR70133060319" && fr.address.postalCode === "69003"
+      && fr["@id"] === "https://chanceleno.com/#chanceleno-international" && fr.foundingDate === "2026-11-20" && (fr.vatID || "") === TVA && fr.address.postalCode === "69003"
       && fr.identifier.some(i => i.propertyID === "RCS" && i.value === "RCS Lyon 133 060 319") && !JSON.stringify(org).includes("@chanceleno"), lang + " " + pid + " : schema.org, les deux sociétés");
   }
   await pj.context().close();
