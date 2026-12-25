@@ -971,6 +971,8 @@ def build_main(site):
                     jsonld = [organization(site, lang)]
             robots = "noindex, follow" if pid in NOINDEX else "index, follow"
             extra = '<meta name="google-site-verification" content="%s">' % site.site["google_site_verification"] if pid == "home" else ""
+            if pid == "home" and site.site.get("business_profile_verification"):   # fiche CHANCELENO dans ChatGPT
+                extra += '\n<meta name="business-profile-verification" content="%s">' % site.site["business_profile_verification"]
             page = head(site, lang, pid, title, desc, og_title=og_title, jsonld=jsonld, robots=robots,
                         scripts=["/assets/redirect.js"], extra=extra)
             tel = '<script src="/assets/tel.js" defer></script>\n' if "data-tel" in body else ""
