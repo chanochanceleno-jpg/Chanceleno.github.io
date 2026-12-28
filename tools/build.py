@@ -824,6 +824,42 @@ def faq(page):
             "mainEntity": [{"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in qa]}
 
 
+def videos():
+    return {k: v for k, v in rjson(CONTENT, "videos.json").items() if not k.startswith("_")}
+
+
+def video_blocks(site, lang, body):
+    """<!--VIDEO nom--> : bloc vidéo décrit dans content/videos.json. Renvoie la page et les données Google des vidéos."""
+    found = []
+
+    def one(m):
+        if m[1] not in all_:
+            raise SystemExit("Vidéo inconnue : %r (voir content/videos.json)." % m[1])
+        v = all_[m[1]]
+        t = v[lang]
+        src, img = "/videos/%s.mp4" % t["fichier"], "/images/videos/%s.webp" % v["image"]
+        for f in (src, img):
+            if not os.path.isfile(STATIC + f):
+                raise SystemExit("Fichier absent pour la vidéo %r : static%s" % (m[1], f))
+        e = lambda x: esc(x).replace("&#x27;", "'")
+        found.append({"@context": "https://schema.org", "@type": "VideoObject", "name": t["titre"].strip("«»“” "),
+                      "description": t["texte"], "thumbnailUrl": [site.domain + img], "uploadDate": v["date"] + "T08:00:00+01:00",
+                      "duration": "PT%dS" % v["duree"], "contentUrl": site.domain + src, "inLanguage": v["langue"],
+                      "transcript": " ".join(t["transcription"])})
+        pts = ('<p style="margin:22px 0 0"><strong>%s</strong></p><ol>%s</ol>' %
+               (e(t["points_titre"]), "".join("<li>%s</li>" % e(x) for x in t["points"]))) if t["points"] else ""
+        return ('<div class="wrap terrain"><figure class="vid"><div class="vid-box"><video controls playsinline preload="none" loading="lazy" '
+                'width="720" height="1280" poster="%s" aria-label="%s"><source src="%s" type="video/mp4"></video></div>'
+                '<figcaption>%s</figcaption></figure><div><p class="kicker">%s</p><h2>%s</h2><p class="lead">%s</p>%s'
+                '<a href="%s" class="btn btn-primary btn-sm">%s</a><details class="vid-txt"><summary>%s</summary>%s</details></div></div>' %
+                (img, e(t["lire"]), src, e(t["legende"]), e(t["surtitre"]), e(t["titre"]), e(t["texte"]), pts,
+                 site.url(v["bouton"], lang), e(t["lien"]), {"fr": "Lire le texte de la vidéo", "en": "Read the video transcript",
+                 "pt": "Ler o texto do vídeo"}[lang], "".join("<p>%s</p>" % e(x) for x in t["transcription"])))
+
+    all_ = videos()
+    return re.sub(r"<!--VIDEO ([a-z]+)-->", one, body), found
+
+
 def breadcrumb(site, lang, items):
     """Fil d'Ariane : Accueil > … ; items = [(nom, chemin), …]."""
     D = site.domain
@@ -947,6 +983,7 @@ def build_main(site):
             body = translate(site, src, lang, pid, where)
             if pid.startswith("secteur-"):
                 body = sector_text(site, int(pid.split("-")[1]), lang, body)
+            body, vids = video_blocks(site, lang, body)
             hdr = translate(site, header, lang, pid, "en-tête").replace("<!--LANGUES-->", lang_switch(site, pid, lang))
             ftr = translate(site, footer, lang, pid, "pied de page")
             flt = translate(site, floating, lang, pid, "assistant")
@@ -969,6 +1006,8 @@ def build_main(site):
                     jsonld = [x for x in (organization(site, lang), website(site, lang), faq(filled)) if x]
                 elif pid in ORG_PAGES:   # la marque et ses deux sociétés, aussi sur les pages qui les présentent
                     jsonld = [organization(site, lang)]
+            if vids:
+                jsonld = ([jsonld] if isinstance(jsonld, dict) else jsonld or []) + vids
             robots = "noindex, follow" if pid in NOINDEX else "index, follow"
             extra = '<meta name="google-site-verification" content="%s">' % site.site["google_site_verification"] if pid == "home" else ""
             if pid == "home" and site.site.get("business_profile_verification"):   # fiche CHANCELENO dans ChatGPT
@@ -976,6 +1015,7 @@ def build_main(site):
             page = head(site, lang, pid, title, desc, og_title=og_title, jsonld=jsonld, robots=robots,
                         scripts=["/assets/redirect.js"], extra=extra)
             tel = '<script src="/assets/tel.js" defer></script>\n' if "data-tel" in body else ""
+            tel += '<script src="/assets/video.js" defer></script>\n' if vids else ""
             page += ("<body>\n" + hdr + "\n" + '<main id="content" tabindex="-1">\n\n' + body + "\n</main>\n\n" + ftr + "\n" + flt +
                      '\n<script src="/assets/mail.js" defer></script>\n<script src="/assets/strings.js" defer></script>\n' + tel +
                      '<script src="/assets/site.js" defer></script>\n</body>\n</html>\n')
