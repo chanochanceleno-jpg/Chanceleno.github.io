@@ -1,0 +1,24 @@
+{
+ "date": "2027-01-01",
+ "fr": {
+  "adresse": "cif-ou-ddp-incoterm-acheteur-angola",
+  "titre": "Devis en CIF ou en DDP : ce que chaque Incoterm change pour votre achat",
+  "titre_seo": "Devis CIF ou DDP : quel Incoterm choisir | CHANCELENO",
+  "description": "CIF ou DDP : ce que chaque Incoterm change pour un acheteur en Angola (assurance, risque, dédouanement) et ce qu'il faut préciser dans votre devis.",
+  "fonction_auteur": "Fondateur"
+ },
+ "en": {
+  "adresse": "cif-or-ddp-incoterm-buyer-angola",
+  "titre": "CIF or DDP quote: what each Incoterm changes for your purchase",
+  "titre_seo": "CIF or DDP quote: which Incoterm? | CHANCELENO",
+  "description": "CIF or DDP: what each Incoterm changes for a buyer in Angola (insurance, risk, customs clearance) and what to specify in your quote request.",
+  "fonction_auteur": "Founder"
+ },
+ "pt": {
+  "adresse": "cif-ou-ddp-incoterm-comprador-angola",
+  "titre": "Cotação em CIF ou em DDP: o que cada Incoterm muda na sua compra",
+  "titre_seo": "Cotação CIF ou DDP: que Incoterm? | CHANCELENO",
+  "description": "CIF ou DDP: o que cada Incoterm muda para um comprador em Angola (seguro, risco, desalfandegamento) e o que indicar no pedido de cotação.",
+  "fonction_auteur": "Fundador"
+ }
+}
